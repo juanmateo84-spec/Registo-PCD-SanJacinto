@@ -1443,6 +1443,11 @@ html.ac-cursor, html.ac-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='ht
 @keyframes acp{50%{box-shadow:0 0 0 8px rgba(230,57,70,.25);}}
 #ac-filt{display:flex;align-items:center;gap:8px;padding:0 14px 10px;font-size:.98rem;background:#fff;}
 #ac-filt:empty{display:none;}
+#ac-micbar{display:flex;gap:8px;padding:10px 12px;background:#fff3cd;border-top:3px solid #e63946;}
+#ac-micbar[hidden]{display:none;}
+#ac-micbar button{flex:1;min-height:64px;border-radius:14px;font-size:1.15rem;font-weight:800;cursor:pointer;font-family:inherit;}
+#ac-micact{background:#e63946;color:#fff;border:none;}
+#ac-kbd{background:#fff;color:#111;border:3px solid #1a1a2e;}
 html.ac-touch .kc,html.ac-touch .kpi-box,html.ac-touch .cc{cursor:pointer;}
 .ac-reading{outline:4px solid #ffbf00 !important;outline-offset:3px;}
 
@@ -1553,6 +1558,10 @@ html.ac-app #ac-fab{bottom:16px;right:16px;}
       <div id="ac-log" role="log" aria-live="polite" aria-relevant="additions" tabindex="0" aria-label="Conversación"></div>
       <div id="ac-sugg" aria-label="Preguntas sugeridas"></div>
       <div class="ac-note">&#128274; Las preguntas se guardan para reportes (sin datos personales). Las respuestas y los gráficos se pueden enviar por WhatsApp o correo.</div>
+      <div id="ac-micbar" hidden>
+        <button type="button" id="ac-micact">&#127908; Activar micrófono</button>
+        <button type="button" id="ac-kbd">&#9000; Usar dictado del teclado</button>
+      </div>
       <form id="ac-form" autocomplete="off">
         <label for="ac-in" class="ac-sr">Escriba su pregunta</label>
         <input id="ac-in" type="text" placeholder="Pregunte sobre el tablero…" enterkeyhint="send">
@@ -1576,6 +1585,7 @@ html.ac-app #ac-fab{bottom:16px;right:16px;}
         <button class="ac-t" data-cls="ac-links" aria-pressed="false">&#128279; Subrayar enlaces</button>
         <button class="ac-t" data-cls="ac-touch" aria-pressed="false" style="grid-column:1/-1">&#128070; Leer en voz alta al tocar un dato o gráfico</button>
         <button class="ac-t" id="ac-readall" type="button" style="grid-column:1/-1">&#128218; Leer todo el tablero</button>
+        <button class="ac-t" id="ac-mictest" type="button" style="grid-column:1/-1;border-color:#e63946">&#127908; Activar / probar el micrófono</button>
         <button class="ac-t" id="ac-install" type="button" style="grid-column:1/-1">&#128241; Instalar como aplicación en este teléfono</button>
         <button class="ac-t" id="ac-automic" type="button" aria-pressed="true" style="grid-column:1/-1">&#127908; Micrófono automático (escuchar al abrir y después de cada respuesta)</button>
         <div id="ac-hist"><b>&#128202; Preguntas guardadas: <span id="ac-hcount">0</span></b>
@@ -1825,6 +1835,7 @@ function answer(raw){
   if(/contraste/.test(q)){toggleCls('ac-hc');return state.cls.indexOf('ac-hc')>=0?'Activé el alto contraste.':'Desactivé el alto contraste.';}
   if(/modo oscuro|oscuro/.test(q)){toggleCls('ac-dark');return state.cls.indexOf('ac-dark')>=0?'Activé el modo oscuro.':'Desactivé el modo oscuro.';}
   if(/lupa/.test(q)){toggleCls('ac-lens-on');return state.cls.indexOf('ac-lens-on')>=0?'Activé la lupa de texto.':'Desactivé la lupa.';}
+  if(/(activa|prende|enciende|habilita|probar).*(microfono|mic\b)|microfono/.test(q)){setTimeout(activateMic,100);return 'Voy a activar el micrófono. Si aparece una ventanita, toque Permitir.';}
   if(/(unir|seguir).*(presentacion|sala)|presentacion/.test(q)){setTimeout(function(){tab('pres');},100);return 'Abrí la pestaña Presentar. Para seguir una presentación, escriba el código de 6 números que aparece en la pantalla grande.';}
   if(/instala|aplicacion|\bapp\b|pantalla de inicio/.test(q)){setTimeout(doInstall,100);return installHelp();}
   if(/(descarga|exporta|baja|guarda).*(excel|historial|preguntas)/.test(q)){setTimeout(downloadExcel,100);return 'Descargando el Excel con las preguntas guardadas.';}
@@ -2045,39 +2056,70 @@ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,recOn=f
 if(!SR){$('ac-mic').style.display='none';$('ac-automic').style.display='none';}
 var micOK=false,UA=navigator.userAgent,inAppBrowser=/FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)/i.test(UA);
 var PUBLIC_URL='https://ivancito76.github.io/RegistoPCD_SanJacinto/';
-function micHelpText(){
+function isSamsung(){return /SM-|Samsung/i.test(UA);}
+function micHelpText(reason){
   if(!window.isSecureContext)return 'El micrófono solo funciona si abre el tablero desde su dirección de internet: '+PUBLIC_URL+' y no desde un archivo descargado.';
-  if(inAppBrowser)return 'El tablero está abierto dentro de otra aplicación, como WhatsApp o Facebook, y ahí el micrófono no funciona. Toque los tres puntos de arriba a la derecha y elija «Abrir en Chrome» o «Abrir en el navegador».';
+  if(inAppBrowser)return 'El tablero está abierto dentro de otra aplicación, como WhatsApp o Facebook, y ahí el micrófono no funciona. Toque los tres puntos de arriba a la derecha y elija «Abrir en Chrome».';
+  if(reason==='NotFoundError')return 'No encuentro un micrófono en este equipo. Puede escribir su pregunta o usar el dictado del teclado.';
+  if(reason==='network')return 'El dictado por voz necesita internet. Revise la conexión y toque «Probar de nuevo».';
   if(isIOS)return 'En iPhone: 1. Abra Ajustes. 2. Entre a Safari. 3. Toque Micrófono y elija Permitir. 4. Vuelva aquí y toque «Probar de nuevo».';
   if(/Android/i.test(UA)){
-    if(isApp)return 'En la app instalada no hay barra de dirección. Haga esto: 1. Mantenga presionado el ícono «PCD San Jacinto» en la pantalla de inicio. 2. Toque «Información de la app» o la letra i. 3. Toque Permisos, luego Micrófono, y elija Permitir. 4. Vuelva aquí y toque «Probar de nuevo».\nSi no aparece: abra Chrome, toque los tres puntos, Configuración, Configuración de sitios, Micrófono, busque ivancito76.github.io y elija Permitir.';
-    return 'En Android con Chrome: 1. Toque el ícono que está a la izquierda de la dirección, arriba (un candado o dos rayitas). 2. Toque Permisos o Configuración del sitio. 3. Toque Micrófono y elija Permitir. 4. Toque «Probar de nuevo».\nSi aún no funciona, Chrome no tiene permiso en el teléfono: abra Ajustes del teléfono, Aplicaciones, Chrome, Permisos, Micrófono y elija Permitir.';}
-  return 'En la computadora: haga clic en el ícono que está a la izquierda de la dirección (candado o controles), busque Micrófono y elija Permitir. Luego toque «Probar de nuevo».';
+    var t=[];
+    if(reason==='speech'){
+      t.push('El micrófono ya tiene permiso, pero el servicio de dictado de Google no. Haga esto:');
+      t.push('1. Abra Ajustes del teléfono, Aplicaciones, busque «Google», toque Permisos, Micrófono y elija «Permitir solo mientras se usa la app».');
+      t.push('2. Vuelva aquí y toque «Probar de nuevo».');
+      t.push('Mientras tanto, puede usar el botón «Usar dictado del teclado».');
+      return t.join('\n');}
+    t.push('La aplicación instalada usa los permisos de Chrome; por eso en «Información de la aplicación» solo aparecen las notificaciones. Revise estos 3 puntos:');
+    t.push('1. Acceso al micrófono del teléfono: deslice dos veces desde arriba de la pantalla y revise que el botón «Acceso al micrófono» esté encendido.');
+    t.push('2. Permiso de Chrome: Ajustes del teléfono, Aplicaciones, Chrome, Permisos, Micrófono, y elija «Permitir solo mientras se usa la app».');
+    t.push('3. Permiso del sitio: abra Chrome, toque los tres puntos, Configuración, Configuración de sitios, Micrófono. Encienda el micrófono y, si ivancito76.github.io aparece como Bloqueado, tóquelo y elija Permitir.');
+    t.push('Luego vuelva aquí y toque «Probar de nuevo».');
+    return t.join('\n');}
+  return 'En la computadora: haga clic en el ícono a la izquierda de la dirección (candado o controles), busque Micrófono y elija Permitir. Luego toque «Probar de nuevo».';
 }
-function showMicHelp(){
-  if(!panel.classList.contains('open'))openP(true);tab('chat');
-  var m='No tengo permiso para usar el micrófono.\n'+micHelpText();
-  addMsg(m,'b',null,null,[{label:'🎤 Probar de nuevo',fn:function(){micOK=false;silent=0;startListen();}}]);speak(m,true);
+function micBar(show){var b=$('ac-micbar');if(b)b.hidden=!show||!SR;}
+function showMicHelp(reason){
+  if(!panel.classList.contains('open'))openP(true);tab('chat');micBar(true);
+  var m=(reason==='NotFoundError'||reason==='network'?'':'No pude activar el micrófono.\n')+micHelpText(reason);
+  addMsg(m,'b',null,null,[{label:'🎤 Probar de nuevo',fn:function(){activateMic();}},{label:'⌨ Usar dictado del teclado',fn:useKeyboard}]);speak(m,true);
 }
-/* Pide el permiso con la ventana del navegador («Permitir»), sin buscar el candado */
+function useKeyboard(){micBar(false);stopListen();inp.focus();
+  var m='Toque el cuadro de texto. En el teclado aparece un micrófono: tóquelo, diga su pregunta y luego toque la flecha para enviar.';
+  inp.placeholder='Toque el micrófono del teclado y hable';speak(m,true);}
+/* Pide el permiso directamente (abre la ventanita «Permitir» de Chrome) */
+var lastMicErr='';
 function requestMic(){
-  if(!window.isSecureContext||inAppBrowser)return Promise.resolve(false);
-  var gum=function(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.resolve(true);
-    return navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop();});return true;}).catch(function(){return false;});};
-  if(navigator.permissions&&navigator.permissions.query){
-    return navigator.permissions.query({name:'microphone'}).then(function(r){if(r.state==='granted')return true;if(r.state==='denied')return false;return gum();}).catch(gum);}
-  return gum();
+  if(!window.isSecureContext||inAppBrowser){lastMicErr='context';return Promise.resolve(false);}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.resolve(true);
+  return navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop();});lastMicErr='';return true;})
+    .catch(function(e){lastMicErr=(e&&e.name)||'NotAllowedError';return false;});
+}
+/* Botón «Activar micrófono» */
+function activateMic(){
+  if(!panel.classList.contains('open'))openP(true);tab('chat');
+  if(!SR){var m='Este navegador no tiene dictado por voz. Use el dictado del teclado.';addMsg(m,'b');speak(m,true);useKeyboard();return;}
+  stopVoice();silent=0;inp.placeholder='Toque «Permitir» en la ventanita…';
+  requestMic().then(function(ok){
+    if(!ok){inp.placeholder='Pregunte sobre el tablero…';showMicHelp(lastMicErr);return;}
+    micOK=true;micBar(false);var m='Micrófono activado. Hable después del tono de este mensaje.';addMsg(m,'b');
+    speak(m,true,function(){startListen();});
+  });
 }
 function startListen(){
   if(!SR||recOn||!panel.classList.contains('open')||window.__acCapOn)return;
   if(!micOK){inp.placeholder='Permita el micrófono en la ventanita del navegador…';
-    requestMic().then(function(ok){if(ok){micOK=true;startListen();}else{inp.placeholder='Pregunte sobre el tablero…';showMicHelp();}});return;}
+    requestMic().then(function(ok){if(ok){micOK=true;micBar(false);startListen();}else{inp.placeholder='Pregunte sobre el tablero…';showMicHelp(lastMicErr);}});return;}
   stopVoice();rec=new SR();rec.lang='es-GT';rec.interimResults=true;
   rec.onstart=function(){recOn=true;$('ac-mic').classList.add('rec');$('ac-mic').setAttribute('aria-pressed','true');inp.placeholder='🎤 Escuchando… hable ahora';};
   rec.onresult=function(ev){var t='';for(var i=ev.resultIndex;i<ev.results.length;i++)t+=ev.results[i][0].transcript;inp.value=t;
     if(ev.results[ev.results.length-1].isFinal){var v=inp.value;inp.value='';silent=0;ask(v,'voz');}};
   rec.onerror=function(ev){
-    if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){micOK=false;showMicHelp();}
+    if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){
+      /* el micrófono tiene permiso pero el dictado no: suele ser la app «Google» sin permiso */
+      requestMic().then(function(ok){if(ok)showMicHelp('speech');else{micOK=false;showMicHelp(lastMicErr);}});}
+    else if(ev.error==='network'){showMicHelp('network');}
     else if(ev.error==='audio-capture'){var m='No encuentro un micrófono en este equipo. Puede escribir su pregunta.';addMsg(m,'b');speak(m,true);}
     else if(ev.error==='no-speech'){silent++;inp.placeholder='No escuché nada. Pulse 🎤 para hablar o escriba aquí';}};
   rec.onend=function(){recOn=false;$('ac-mic').classList.remove('rec');$('ac-mic').setAttribute('aria-pressed','false');
@@ -2086,7 +2128,13 @@ function startListen(){
 }
 function stopListen(){if(rec){try{rec.abort();}catch(e){}}recOn=false;}
 function autoListen(){if(state.autoMic&&silent<1)setTimeout(startListen,250);}
-$('ac-mic').addEventListener('click',function(){if(recOn){stopListen();return;}silent=0;startListen();});
+$('ac-mic').addEventListener('click',function(){if(recOn){stopListen();return;}silent=0;if(!micOK){activateMic();return;}startListen();});
+$('ac-micact').onclick=activateMic;$('ac-kbd').onclick=useKeyboard;
+$('ac-mictest').onclick=function(){micOK=false;activateMic();};
+/* Mostrar la barra «Activar micrófono» si todavía no hay permiso */
+if(SR&&navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'microphone'}).then(function(r){
+  var upd=function(){if(r.state==='granted'){micOK=true;micBar(false);}else micBar(true);};upd();r.onchange=upd;}).catch(function(){micBar(true);});}
+else if(SR)micBar(true);
 
 /* Abrir / cerrar / pestañas */
 var panel=$('ac-panel'),fab=$('ac-fab');
@@ -2094,6 +2142,7 @@ var HELLO='Hola. Le leo y explico lo que muestra el tablero. '+(SR?'El micrófon
 function openP(quiet){panel.classList.add('open');fab.style.display='none';silent=0;updCount();if(quiet===true)return;
   var first=!log.children.length;if(first)addMsg(HELLO,'b');
   if(state.autoMic&&SR){if(first)speak(HELLO,false,startListen);else startListen();}
+  if(SR&&!micOK)micBar(true);
   else{if(first)speak(HELLO);setTimeout(function(){inp.focus();},30);}}
 function closeP(){panel.classList.remove('open');fab.style.display='';stopListen();stopVoice();fab.focus();}
 fab.addEventListener('click',function(){openP();});$('ac-close').addEventListener('click',closeP);
@@ -2297,7 +2346,7 @@ var lastCapSend=0;
 function capSend(text,interim){var now=Date.now();if(interim&&now-lastCapSend<450)return;lastCapSend=now;pub({type:'cap',text:text,interim:!!interim},{direct:true});}
 function startCaptions(){
   if(!SR){var m='Este navegador no permite subtítulos por voz. Use Google Chrome o Microsoft Edge en la computadora.';announce(m);addMsg(m,'b');return;}
-  requestMic().then(function(ok){if(!ok){showMicHelp();return;}
+  requestMic().then(function(ok){if(!ok){showMicHelp(lastMicErr);return;}
     stopListen();capOn=true;window.__acCapOn=true;$('ac-p-cap').setAttribute('aria-pressed','true');$('ac-p-cap').textContent='⏹ Detener subtítulos';
     var run=function(){if(!capOn)return;capRec=new SR();capRec.lang='es-GT';capRec.continuous=true;capRec.interimResults=true;
       capRec.onresult=function(ev){var interim='';for(var i=ev.resultIndex;i<ev.results.length;i++){var r=ev.results[i];
@@ -2375,7 +2424,7 @@ $('ac-g-qsend').onclick=function(){var t=$('ac-g-qtext').value.trim();
   pub({type:'q',text:t});logQA(t,'(Pregunta del público en la presentación '+ROOM+')','presentación','Pregunta del público');
   $('ac-g-qtext').value='';$('ac-g-ask').hidden=true;vib(100);var m='Su pregunta fue enviada al presentador.';guestStatus(m);speak(m,true);};
 $('ac-g-qmic').onclick=function(){if(!SR){speak('Este teléfono no permite dictar aquí. Use el micrófono del teclado.',true);return;}
-  requestMic().then(function(ok){if(!ok){showMicHelp();return;}var r=new SR();r.lang='es-GT';r.interimResults=true;
+  requestMic().then(function(ok){if(!ok){showMicHelp(lastMicErr);return;}var r=new SR();r.lang='es-GT';r.interimResults=true;
     r.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;$('ac-g-qtext').value=t;};
     r.onstart=function(){$('ac-g-qmic').textContent='🎤 Escuchando…';};r.onend=function(){$('ac-g-qmic').textContent='🎤 Dictar';};
     try{stopVoice();r.start();}catch(e){}});};
