@@ -1,5 +1,5 @@
 /* Service worker — permite abrir la app sin internet (con los últimos datos guardados). */
-var CACHE = 'pcd-sanjacinto-v1';
+var CACHE = 'pcd-sanjacinto-v3';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 var LIBS = /cdn\.jsdelivr\.net|unpkg\.com|cdn\.sheetjs\.com|fonts\.(googleapis|gstatic)\.com/;
 

@@ -1461,10 +1461,68 @@ html.ac-touch .kc,html.ac-touch .kpi-box,html.ac-touch .cc{cursor:pointer;}
 html.ac-lens-on #ac-lens.has{display:block;}
 .ac-sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 @media (max-width:600px){#ac-fab .ac-lbl{display:none;}#ac-panel{right:6px;bottom:6px;height:calc(100vh - 12px);}}
+/* ---------- Barra superior: instalar ---------- */
+#ac-ibar{position:fixed;top:0;left:0;right:0;z-index:99993;display:none;align-items:center;gap:10px;background:#ffbf00;color:#111;
+  padding:8px 12px;min-height:64px;font-size:1.1rem;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.25);font-family:'Barlow',Arial,sans-serif;}
+html.ac-ibar-on #ac-ibar{display:flex;}
+html.ac-ibar-on body{padding-top:64px;}
+html.ac-ibar-on #sb{top:64px;height:calc(100vh - 64px);}
+#ac-ibar span{flex:1;line-height:1.25;}
+#ac-ibar-go{background:#1a1a2e;color:#fff;border:none;border-radius:12px;min-height:48px;padding:8px 18px;font-size:1.1rem;font-weight:800;cursor:pointer;}
+#ac-ibar-x{background:transparent;border:2px solid #111;color:#111;border-radius:10px;min-width:48px;min-height:48px;font-size:1.2rem;font-weight:800;cursor:pointer;}
+/* ---------- Presentación ---------- */
+#ac-pres{padding:14px;display:flex;flex-direction:column;gap:12px;font-size:1.05rem;}
+#ac-pres h3{font-size:1.2rem;margin:4px 0 0;color:#1a1a2e;}
+#ac-pres p{margin:0;line-height:1.45;}
+#ac-pres .ac-t{min-height:60px;font-size:1.1rem;font-weight:800;border:3px solid #1a1a2e;border-radius:12px;background:#fff;color:#111;cursor:pointer;}
+#ac-pres .ac-t{width:100%;}
+#ac-pres .ac-t.pri{background:#0a9396;border-color:#0a9396;color:#fff;}
+#ac-p-code{font-size:2rem;letter-spacing:.3em;text-align:center;padding:10px;border:3px solid #1a1a2e;border-radius:12px;width:100%;}
+.ac-bigcode{font-size:3rem;font-weight:900;letter-spacing:.15em;text-align:center;color:#1a1a2e;background:#ffbf00;border-radius:14px;padding:6px;}
+.ac-qr{display:flex;justify-content:center;}.ac-qr svg{width:220px;height:220px;background:#fff;}
+#ac-p-status{background:#e6f4f4;border:2px solid #0a9396;border-radius:12px;padding:12px;font-weight:700;}
+.ac-row2{display:flex;gap:10px;}.ac-row2 .ac-t{flex:1;}
+#ac-p-float{position:fixed;left:16px;bottom:16px;z-index:99985;background:#fff;border:4px solid #1a1a2e;border-radius:16px;padding:12px 14px;
+  display:none;align-items:center;gap:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);font-family:'Barlow',Arial,sans-serif;max-width:min(520px,90vw);}
+#ac-p-float.show{display:flex;}
+#ac-p-float .ac-qr svg{width:150px;height:150px;}
+#ac-p-float .tx{font-size:1.15rem;font-weight:700;color:#1a1a2e;line-height:1.35;}
+#ac-p-float .cd{font-size:2.4rem;font-weight:900;letter-spacing:.12em;color:#0a9396;}
+#ac-p-float button{position:absolute;top:-14px;right:-14px;background:#1a1a2e;color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:1.1rem;cursor:pointer;}
+#ac-tabs button{font-size:1rem;padding:0 4px;}
+html.ac-follow #ac-panel{right:0;bottom:0;left:0;top:0;width:100vw;height:100vh;height:100dvh;border-radius:0;border:none;}
+#ac-g-big{display:flex;flex-direction:column;gap:10px;}
+#ac-g-big .gsec{font-size:2rem;font-weight:900;color:#1a1a2e;line-height:1.15;}
+#ac-g-big .gfil{font-size:1.1rem;font-weight:700;color:#075e60;}
+#ac-g-big .gk{border-left:8px solid #0a9396;background:#f4f8fa;border-radius:10px;padding:10px 12px;}
+#ac-g-big .gk .gv{font-size:2.4rem;font-weight:900;color:#111;line-height:1.1;}
+#ac-g-big .gk .gl{font-size:1.3rem;font-weight:700;color:#222;}
+#ac-g-big .gk .gs{font-size:1.05rem;color:#333;}
+#ac-g-big .gfocus{border:4px solid #ffbf00;border-radius:14px;padding:8px;background:#fffbe6;}
+#ac-g-big .gfocus img{width:100%;height:auto;border-radius:8px;}
+#ac-g-big .gfocus .gt{font-size:1.35rem;font-weight:800;margin:4px 0;}
+#ac-g-big .gfocus ul{margin:6px 0 0 18px;font-size:1.2rem;line-height:1.5;}
+#ac-g-cap{background:#000;color:#fff;font-size:1.6rem;font-weight:700;line-height:1.35;border-radius:12px;padding:12px;min-height:3em;}
+#ac-g-cap:empty{display:none;}
+#ac-g-ask{border:3px solid #7b2d8b;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;}
+#ac-g-qtext{font-size:1.2rem;padding:10px;border:3px solid #1a1a2e;border-radius:10px;min-height:90px;width:100%;font-family:inherit;}
+#ac-p-qs{display:flex;flex-direction:column;gap:8px;}
+#ac-p-qs .q{border:2px solid #7b2d8b;border-radius:10px;padding:8px 10px;background:#faf5fc;font-size:1.05rem;}
+#ac-p-qs .q small{color:#555;display:block;}
+#ac-p-qs .q button{margin-top:6px;border:2px solid #7b2d8b;background:#fff;color:#4a1356;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;}
+#ac-cap{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:99984;max-width:min(1100px,92vw);background:rgba(0,0,0,.88);color:#fff;
+  font-size:2.1rem;font-weight:700;line-height:1.3;padding:12px 22px;border-radius:14px;display:none;text-align:center;font-family:'Barlow',Arial,sans-serif;}
+#ac-cap.show{display:block;}#ac-cap .int{color:#ffef5a;}
+#ac-qbanner{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:99986;max-width:min(1000px,92vw);background:#7b2d8b;color:#fff;
+  font-size:2rem;font-weight:800;line-height:1.3;padding:16px 56px 16px 22px;border-radius:16px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:'Barlow',Arial,sans-serif;}
+#ac-qbanner.show{display:block;}
+#ac-qbanner button{position:absolute;top:10px;right:10px;background:#fff;color:#4a1356;border:none;border-radius:50%;width:40px;height:40px;font-size:1.1rem;cursor:pointer;}
+.ac-badge{display:inline-block;background:#e63946;color:#fff;border-radius:12px;padding:0 8px;font-size:.85rem;margin-left:4px;}
+.ac-badge:empty{display:none;}
 /* ---------- Modo aplicación (teléfono) ---------- */
 #ac-start{position:fixed;inset:0;z-index:100001;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;
   background:#1a1a2e;color:#fff;border:none;width:100%;height:100%;padding:24px;font-family:inherit;cursor:pointer;text-align:center;}
-html.ac-app #ac-start.show{display:flex;}
+#ac-start.show{display:flex;}
 #ac-start img{width:38vw;max-width:220px;border-radius:24%;}
 #ac-start .t1{font-size:2.1rem;font-weight:800;line-height:1.25;color:#ffbf00;}
 #ac-start .t2{font-size:1.35rem;line-height:1.5;}
@@ -1488,6 +1546,7 @@ html.ac-app #ac-fab{bottom:16px;right:16px;}
     <div id="ac-tabs" role="tablist">
       <button role="tab" id="ac-tab-chat" aria-selected="true" aria-controls="ac-v-chat">&#128172; Preguntar</button>
       <button role="tab" id="ac-tab-tools" aria-selected="false" aria-controls="ac-v-tools" tabindex="-1">&#128065; Ver mejor</button>
+      <button role="tab" id="ac-tab-pres" aria-selected="false" aria-controls="ac-v-pres" tabindex="-1">&#128250; Presentar</button>
     </div>
 
     <div class="ac-view act" id="ac-v-chat" role="tabpanel" aria-labelledby="ac-tab-chat">
@@ -1536,8 +1595,67 @@ html.ac-app #ac-fab{bottom:16px;right:16px;}
           <kbd>Alt</kbd>+<kbd>C</kbd> alto contraste &nbsp; <kbd>Esc</kbd> cerrar / callar</div>
       </div>
     </div>
+    <div class="ac-view" id="ac-v-pres" role="tabpanel" aria-labelledby="ac-tab-pres">
+      <div id="ac-pres">
+        <div id="ac-p-idle">
+          <h3>&#128250; Presentar en TV o proyector</h3>
+          <p>Use esto en la computadora conectada al proyector. Los teléfonos que se unan verán y escucharán la misma sección que se está presentando.</p>
+          <button class="ac-t pri" id="ac-p-start" type="button" style="width:100%;margin-top:8px">&#128250; Empezar a presentar</button>
+          <h3 style="margin-top:18px">&#128241; Seguir una presentación en este teléfono</h3>
+          <p>Escanee el código QR que aparece en la pantalla, o escriba el código de 6 números.</p>
+          <label for="ac-p-code" class="ac-sr">Código de la presentación</label>
+          <input id="ac-p-code" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="000000">
+          <button class="ac-t pri" id="ac-p-join" type="button" style="width:100%;margin-top:8px">Unirme a la presentación</button>
+        </div>
+        <div id="ac-p-host" hidden>
+          <h3>Está presentando</h3>
+          <p>Pida al público que escanee el código QR o que escriba este código en la pestaña «Presentar» del asistente:</p>
+          <div class="ac-bigcode" id="ac-p-hcode"></div>
+          <div class="ac-qr" id="ac-p-hqr"></div>
+          <p id="ac-p-count" aria-live="polite">0 teléfonos conectados</p>
+          <button class="ac-t pri" id="ac-p-cap" type="button" aria-pressed="false">&#127897; Activar subtítulos en vivo</button>
+          <p style="font-size:.95rem">Los subtítulos escuchan al presentador con el micrófono de esta computadora y aparecen en la pantalla grande y en los teléfonos.</p>
+          <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="ac-p-tvvoice" style="width:26px;height:26px"> Permitir voz del asistente en esta pantalla (normalmente apagada para no interrumpir)</label>
+          <h3>&#9995; Preguntas del público <span class="ac-badge" id="ac-p-qbadge"></span></h3>
+          <div id="ac-p-qs"><p style="font-size:.95rem">Todavía no hay preguntas.</p></div>
+          <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="ac-p-ctrl" style="width:26px;height:26px"> Permitir que los teléfonos cambien la sección (control remoto)</label>
+          <button class="ac-t" id="ac-p-showfloat" type="button">Mostrar / ocultar el código en la pantalla</button>
+          <button class="ac-t" id="ac-p-stop" type="button">&#9209; Terminar presentación</button>
+        </div>
+        <div id="ac-p-guest" hidden>
+          <div id="ac-p-status" aria-live="polite">Conectando…</div>
+          <div id="ac-g-cap" aria-hidden="true"></div>
+          <div id="ac-g-big"></div>
+          <div class="ac-row2" id="ac-p-remote" hidden>
+            <button class="ac-t" id="ac-p-prev" type="button">&#9664; Anterior</button>
+            <button class="ac-t" id="ac-p-next" type="button">Siguiente &#9654;</button>
+          </div>
+          <button class="ac-t" id="ac-p-repeat" type="button">&#128266; Repetir lo que se está presentando</button>
+          <button class="ac-t" id="ac-g-askbtn" type="button" style="border-color:#7b2d8b">&#9995; Tengo una pregunta</button>
+          <div id="ac-g-ask" hidden>
+            <label for="ac-g-qtext" style="font-weight:800;font-size:1.1rem">Escriba o dicte su pregunta (se envía sin su nombre):</label>
+            <textarea id="ac-g-qtext"></textarea>
+            <div class="ac-row2"><button class="ac-t" id="ac-g-qmic" type="button">&#127908; Dictar</button><button class="ac-t pri" id="ac-g-qsend" type="button">Enviar pregunta</button></div>
+          </div>
+          <label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="ac-p-autoread" checked style="width:26px;height:26px"> Leer en voz alta cada cambio</label>
+          <button class="ac-t" id="ac-p-leave" type="button">Dejar de seguir</button>
+        </div>
+      </div>
+    </div>
   </section>
   <div id="ac-lens" aria-hidden="true"></div>
+  <div id="ac-ibar" role="region" aria-label="Instalar la aplicación">
+    <span>&#128241; Instale la app del Registro en su teléfono</span>
+    <button id="ac-ibar-go" type="button">Instalar</button>
+    <button id="ac-ibar-x" type="button" aria-label="Cerrar este aviso">&#10005;</button>
+  </div>
+  <div id="ac-cap" aria-live="off"></div>
+  <div id="ac-qbanner" role="status"><span id="ac-qbtext"></span><button type="button" id="ac-qbx" aria-label="Ocultar pregunta">&#10005;</button></div>
+  <div id="ac-p-float" role="complementary" aria-label="Código para seguir la presentación">
+    <div class="ac-qr" id="ac-p-fqr"></div>
+    <div><div class="tx">&#128241; Siga esta presentación en su teléfono<br>Escanee el código QR o escriba:</div><div class="cd" id="ac-p-fcode"></div></div>
+    <button type="button" id="ac-p-fx" aria-label="Ocultar código">&#10005;</button>
+  </div>
   <button id="ac-start" type="button" aria-label="Asistente del Registro de Discapacidad de San Jacinto. Toque para empezar a hablar.">
     <img src="icon-192.png" alt="" aria-hidden="true">
     <span class="t1" aria-hidden="true">Toque la pantalla para empezar</span>
@@ -1565,7 +1683,7 @@ var synth=window.speechSynthesis||null,esVoice=null;
 function pickVoice(){if(!synth)return;var v=synth.getVoices()||[];esVoice=v.find(function(x){return /es[-_](GT|MX|US|419)/i.test(x.lang);})||v.find(function(x){return /^es/i.test(x.lang);})||null;}
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
 function speak(t,force,done){
-  if(!synth||(!state.voice&&!force)){if(done)setTimeout(done,50);return;}synth.cancel();
+  if(!synth||(!state.voice&&!force)||(window.__acTvMute&&window.__acTvMute())){if(done)setTimeout(done,50);return;}synth.cancel();
   var last=null;t=String(t).replace(/%/g,' por ciento').replace(/(\d)\.(\d)/g,'$1 punto $2').replace(/ \/ /g,' y ').replace(/[•·«»]/g,' ');
   (t.match(/[^.:;\n]+[.:;\n]?/g)||[]).forEach(function(part){
     if(!part.trim())return;var u=new SpeechSynthesisUtterance(part);u.lang=(esVoice&&esVoice.lang)||'es-ES';
@@ -1707,6 +1825,7 @@ function answer(raw){
   if(/contraste/.test(q)){toggleCls('ac-hc');return state.cls.indexOf('ac-hc')>=0?'Activé el alto contraste.':'Desactivé el alto contraste.';}
   if(/modo oscuro|oscuro/.test(q)){toggleCls('ac-dark');return state.cls.indexOf('ac-dark')>=0?'Activé el modo oscuro.':'Desactivé el modo oscuro.';}
   if(/lupa/.test(q)){toggleCls('ac-lens-on');return state.cls.indexOf('ac-lens-on')>=0?'Activé la lupa de texto.':'Desactivé la lupa.';}
+  if(/(unir|seguir).*(presentacion|sala)|presentacion/.test(q)){setTimeout(function(){tab('pres');},100);return 'Abrí la pestaña Presentar. Para seguir una presentación, escriba el código de 6 números que aparece en la pantalla grande.';}
   if(/instala|aplicacion|\bapp\b|pantalla de inicio/.test(q)){setTimeout(doInstall,100);return installHelp();}
   if(/(descarga|exporta|baja|guarda).*(excel|historial|preguntas)/.test(q)){setTimeout(downloadExcel,100);return 'Descargando el Excel con las preguntas guardadas.';}
   if(/(leer|lee|leeme|lea).*(todo|completo|tablero entero)/.test(q))return readAll();
@@ -1772,6 +1891,7 @@ function readEl(el){
   document.querySelectorAll('.ac-reading').forEach(function(x){x.classList.remove('ac-reading');});
   card.classList.add('ac-reading');setTimeout(function(){card.classList.remove('ac-reading');},2500);
   speak(t,true);
+  if(typeof presFocus==='function')presFocus(card);
 }
 document.addEventListener('click',function(e){readEl(e.target);},true);
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.kc,.kpi-box,.cc')&&!e.target.matches('.ac-share')){e.preventDefault();readEl(e.target);}});
@@ -1811,11 +1931,12 @@ function estadoResp(a){a=String(a||'');
   if(/^Según el tablero|^Sección |^Abrí la sección/.test(a))return 'Sí';
   if(/^Solo puedo responder|no encontré ese dato/.test(a))return 'No';
   if(/^Por privacidad/.test(a))return 'No (pidió datos personales)';
+  if(/^\(Pregunta del público/.test(a))return 'Pregunta del público';
   return 'Comando o saludo';}
-function logQA(q,a,medio){
+function logQA(q,a,medio,estado){
   var d=new Date(),pad=function(n){return ('0'+n).slice(-2);};
   var e={'Fecha':d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),'Hora':pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()),
-    'Pregunta':q,'Respuesta':a,'¿Respondida?':estadoResp(a),'Medio':medio||'texto','Sección abierta':secName(curId()),'Filtros activos':filtDesc()};
+    'Pregunta':q,'Respuesta':a,'¿Respondida?':estado||estadoResp(a),'Medio':medio||'texto','Sección abierta':secName(curId()),'Filtros activos':filtDesc()};
   var h=hist();h.push(e);if(h.length>5000)h=h.slice(-5000);try{localStorage.setItem(HK,JSON.stringify(h));}catch(x){}
   updCount();
   if(AC_LOG_URL){try{fetch(AC_LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(e)}).catch(function(){});}catch(x){}}
@@ -1891,7 +2012,7 @@ function shareChartRef(c){
 var log=$('ac-log'),inp=$('ac-in');
 var TITLE='Registro Municipal de Discapacidad – San Jacinto, Chiquimula';
 function shareText(q,t){return TITLE+'\n'+(q?'Pregunta: '+q+'\n\n':'')+t+'\n\nFuente: '+location.href.split('#')[0]+'\nFecha: '+new Date().toLocaleDateString('es-GT');}
-function addMsg(t,who,q,charts){
+function addMsg(t,who,q,charts,extra){
   if(!t)return;var d=document.createElement('div');d.className='ac-msg '+(who==='u'?'ac-user':'ac-bot');
   var p=document.createElement('span');p.textContent=t;d.appendChild(p);
   if(who!=='u'){var acts=document.createElement('div');acts.className='ac-acts';
@@ -1903,6 +2024,7 @@ function addMsg(t,who,q,charts){
       em.href='mailto:?subject='+encodeURIComponent('Dato del tablero: '+q.slice(0,80))+'&body='+encodeURIComponent(st.length>1800?st.slice(0,1800)+'…':st);acts.appendChild(em);}
     (charts||[]).forEach(function(c){var g=document.createElement('button');g.type='button';g.className='ac-speak ac-wa';g.textContent='🖼️ Enviar gráfico «'+c.title+'»';
       g.setAttribute('aria-label','Enviar como imagen el gráfico '+c.title);g.onclick=function(){shareChartRef(c);};acts.appendChild(g);});
+    (extra||[]).forEach(function(x){var g=document.createElement('button');g.type='button';g.className='ac-speak';g.style.fontSize='1.1rem';g.textContent=x.label;g.onclick=x.fn;acts.appendChild(g);});
     d.appendChild(acts);}
   log.appendChild(d);log.scrollTop=log.scrollHeight;
 }
@@ -1921,14 +2043,42 @@ inp.addEventListener('keydown',function(e){if(e.key!=='Enter'&&recOn)stopListen(
 /* Micrófono */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,recOn=false,silent=0;
 if(!SR){$('ac-mic').style.display='none';$('ac-automic').style.display='none';}
+var micOK=false,UA=navigator.userAgent,inAppBrowser=/FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)/i.test(UA);
+var PUBLIC_URL='https://ivancito76.github.io/RegistoPCD_SanJacinto/';
+function micHelpText(){
+  if(!window.isSecureContext)return 'El micrófono solo funciona si abre el tablero desde su dirección de internet: '+PUBLIC_URL+' y no desde un archivo descargado.';
+  if(inAppBrowser)return 'El tablero está abierto dentro de otra aplicación, como WhatsApp o Facebook, y ahí el micrófono no funciona. Toque los tres puntos de arriba a la derecha y elija «Abrir en Chrome» o «Abrir en el navegador».';
+  if(isIOS)return 'En iPhone: 1. Abra Ajustes. 2. Entre a Safari. 3. Toque Micrófono y elija Permitir. 4. Vuelva aquí y toque «Probar de nuevo».';
+  if(/Android/i.test(UA)){
+    if(isApp)return 'En la app instalada no hay barra de dirección. Haga esto: 1. Mantenga presionado el ícono «PCD San Jacinto» en la pantalla de inicio. 2. Toque «Información de la app» o la letra i. 3. Toque Permisos, luego Micrófono, y elija Permitir. 4. Vuelva aquí y toque «Probar de nuevo».\nSi no aparece: abra Chrome, toque los tres puntos, Configuración, Configuración de sitios, Micrófono, busque ivancito76.github.io y elija Permitir.';
+    return 'En Android con Chrome: 1. Toque el ícono que está a la izquierda de la dirección, arriba (un candado o dos rayitas). 2. Toque Permisos o Configuración del sitio. 3. Toque Micrófono y elija Permitir. 4. Toque «Probar de nuevo».\nSi aún no funciona, Chrome no tiene permiso en el teléfono: abra Ajustes del teléfono, Aplicaciones, Chrome, Permisos, Micrófono y elija Permitir.';}
+  return 'En la computadora: haga clic en el ícono que está a la izquierda de la dirección (candado o controles), busque Micrófono y elija Permitir. Luego toque «Probar de nuevo».';
+}
+function showMicHelp(){
+  if(!panel.classList.contains('open'))openP(true);tab('chat');
+  var m='No tengo permiso para usar el micrófono.\n'+micHelpText();
+  addMsg(m,'b',null,null,[{label:'🎤 Probar de nuevo',fn:function(){micOK=false;silent=0;startListen();}}]);speak(m,true);
+}
+/* Pide el permiso con la ventana del navegador («Permitir»), sin buscar el candado */
+function requestMic(){
+  if(!window.isSecureContext||inAppBrowser)return Promise.resolve(false);
+  var gum=function(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.resolve(true);
+    return navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop();});return true;}).catch(function(){return false;});};
+  if(navigator.permissions&&navigator.permissions.query){
+    return navigator.permissions.query({name:'microphone'}).then(function(r){if(r.state==='granted')return true;if(r.state==='denied')return false;return gum();}).catch(gum);}
+  return gum();
+}
 function startListen(){
-  if(!SR||recOn||!panel.classList.contains('open'))return;
+  if(!SR||recOn||!panel.classList.contains('open')||window.__acCapOn)return;
+  if(!micOK){inp.placeholder='Permita el micrófono en la ventanita del navegador…';
+    requestMic().then(function(ok){if(ok){micOK=true;startListen();}else{inp.placeholder='Pregunte sobre el tablero…';showMicHelp();}});return;}
   stopVoice();rec=new SR();rec.lang='es-GT';rec.interimResults=true;
   rec.onstart=function(){recOn=true;$('ac-mic').classList.add('rec');$('ac-mic').setAttribute('aria-pressed','true');inp.placeholder='🎤 Escuchando… hable ahora';};
   rec.onresult=function(ev){var t='';for(var i=ev.resultIndex;i<ev.results.length;i++)t+=ev.results[i][0].transcript;inp.value=t;
     if(ev.results[ev.results.length-1].isFinal){var v=inp.value;inp.value='';silent=0;ask(v,'voz');}};
   rec.onerror=function(ev){
-    if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){var m='Necesito permiso para usar el micrófono. Pulse el candado junto a la dirección del sitio y permita el micrófono.';addMsg(m,'b');speak(m);}
+    if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){micOK=false;showMicHelp();}
+    else if(ev.error==='audio-capture'){var m='No encuentro un micrófono en este equipo. Puede escribir su pregunta.';addMsg(m,'b');speak(m,true);}
     else if(ev.error==='no-speech'){silent++;inp.placeholder='No escuché nada. Pulse 🎤 para hablar o escriba aquí';}};
   rec.onend=function(){recOn=false;$('ac-mic').classList.remove('rec');$('ac-mic').setAttribute('aria-pressed','false');
     if(inp.placeholder.indexOf('Escuchando')>=0)inp.placeholder='Pregunte sobre el tablero…';};
@@ -1941,16 +2091,16 @@ $('ac-mic').addEventListener('click',function(){if(recOn){stopListen();return;}s
 /* Abrir / cerrar / pestañas */
 var panel=$('ac-panel'),fab=$('ac-fab');
 var HELLO='Hola. Le leo y explico lo que muestra el tablero. '+(SR?'El micrófono se activa solo: hable después de este mensaje. ':'')+'Pregunte, por ejemplo: "¿Cuántas personas no pueden ver?", o diga "leer sección".';
-function openP(){panel.classList.add('open');fab.style.display='none';silent=0;updCount();
+function openP(quiet){panel.classList.add('open');fab.style.display='none';silent=0;updCount();if(quiet===true)return;
   var first=!log.children.length;if(first)addMsg(HELLO,'b');
   if(state.autoMic&&SR){if(first)speak(HELLO,false,startListen);else startListen();}
   else{if(first)speak(HELLO);setTimeout(function(){inp.focus();},30);}}
 function closeP(){panel.classList.remove('open');fab.style.display='';stopListen();stopVoice();fab.focus();}
-fab.addEventListener('click',openP);$('ac-close').addEventListener('click',closeP);
-function tab(w){var c=w==='chat';$('ac-tab-chat').setAttribute('aria-selected',c);$('ac-tab-tools').setAttribute('aria-selected',!c);
-  $('ac-tab-chat').tabIndex=c?0:-1;$('ac-tab-tools').tabIndex=c?-1:0;$('ac-v-chat').classList.toggle('act',c);$('ac-v-tools').classList.toggle('act',!c);}
-$('ac-tab-chat').onclick=function(){tab('chat');};$('ac-tab-tools').onclick=function(){tab('tools');};
-$('ac-tabs').addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var t=$('ac-tab-chat').getAttribute('aria-selected')==='true'?'tools':'chat';tab(t);$('ac-tab-'+t).focus();}});
+fab.addEventListener('click',function(){openP();});$('ac-close').addEventListener('click',closeP);
+var TABS=['chat','tools','pres'],curTab='chat';
+function tab(w){curTab=w;TABS.forEach(function(k){var on=k===w;$('ac-tab-'+k).setAttribute('aria-selected',on?'true':'false');$('ac-tab-'+k).tabIndex=on?0:-1;$('ac-v-'+k).classList.toggle('act',on);});}
+TABS.forEach(function(k){$('ac-tab-'+k).onclick=function(){tab(k);};});
+$('ac-tabs').addEventListener('keydown',function(e){var i=TABS.indexOf(curTab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var t=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];tab(t);$('ac-tab-'+t).focus();}});
 
 /* Controles "Ver mejor" */
 $('ac-fplus').onclick=function(){setScale(.15);};$('ac-fminus').onclick=function(){setScale(-.15);};
@@ -1994,10 +2144,252 @@ $('ac-install').onclick=function(){var m=installHelp();if(!deferredInstall){tab(
 if(isApp){$('ac-install').style.display='none';}
 if('serviceWorker' in navigator&&/^https:|^http:\/\/localhost/.test(location.href)){
   window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
-if(isApp){
-  document.documentElement.classList.add('ac-app');
+/* --- Barra superior "Instalar" --- */
+var IBK='sj_ibar_hidden';
+var isMobile=/Android|iPhone|iPad|iPod|Mobi/i.test(UA);
+function ibarDismissed(){try{var t=+localStorage.getItem(IBK)||0;return Date.now()-t<3*86400000;}catch(e){return false;}}
+function ibarShow(){if(isApp||ibarDismissed())return;if(isMobile||deferredInstall)document.documentElement.classList.add('ac-ibar-on');}
+function ibarHide(){document.documentElement.classList.remove('ac-ibar-on');}
+window.addEventListener('beforeinstallprompt',function(){ibarShow();});
+window.addEventListener('appinstalled',ibarHide);
+$('ac-ibar-x').onclick=function(){try{localStorage.setItem(IBK,String(Date.now()));}catch(e){}ibarHide();};
+$('ac-ibar-go').onclick=function(){if(deferredInstall){doInstall();return;}var m=installHelp();openP(true);tab('chat');addMsg(m,'b');speak(m,true);};
+ibarShow();
+
+/* ====================== Modo presentación (TV/proyector ↔ teléfonos) ======================
+   Estado de la presentación: conexión directa (PeerJS/WebRTC) + respaldo ntfy.sh.
+   Subtítulos y preguntas: solo conexión directa (sin límite de mensajes).
+   Nunca viajan datos de personas: solo nombre de sección, filtros, subtítulos y preguntas anónimas. */
+var ROOM=null,ROLE=null,ME=Math.random().toString(36).slice(2,10),es=null,bc=null,ctrlAllowed=false,followers={},seen={},mcount=0,lastState=null;
+var peer=null,conns=[],hostConn=null,visited=[],questions=[],capOn=false,capRec=null,capLines=[],capTimer=null;
+var ORDER=SECS.map(function(x){return x[0];}).concat(['mapa']);
+window.__acTvMute=function(){return ROLE==='host'&&!$('ac-p-tvvoice').checked;};
+window.__acCapOn=false;
+function topicOf(c){return 'pcd-sanjacinto-'+c;}
+function joinUrl(c){return location.origin+location.pathname+'?sala='+c;}
+function loadLib(url,test){return new Promise(function(res){if(test())return res();var sc=document.createElement('script');sc.src=url;sc.onload=res;sc.onerror=res;document.head.appendChild(sc);});}
+function loadPeer(){return loadLib('https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',function(){return !!window.Peer;});}
+function stamp(m){m.from=ME;m.id=ME+'-'+(++mcount);return m;}
+function sendTo(cn,m){try{if(cn&&cn.open)cn.send(JSON.stringify(stamp(m)));}catch(e){}}
+/* opts.direct = solo conexión directa (subtítulos) */
+function pub(m,opts){if(!ROOM)return;stamp(m);var body=JSON.stringify(m);opts=opts||{};
+  try{if(bc)bc.postMessage(body);}catch(e){}
+  if(ROLE==='host')conns.forEach(function(cn){try{if(cn.open)cn.send(body);}catch(e){}});
+  else if(hostConn&&hostConn.open){try{hostConn.send(body);}catch(e){}}
+  if(!opts.direct){try{fetch('https://ntfy.sh/'+topicOf(ROOM),{method:'POST',body:body}).catch(function(){});}catch(e){}}
+}
+function subscribe(c){ROOM=c;
+  try{bc=new BroadcastChannel(topicOf(c));bc.onmessage=function(e){onPres(e.data);};}catch(e){}
+  try{es=new EventSource('https://ntfy.sh/'+topicOf(c)+'/sse');es.onmessage=function(e){try{var d=JSON.parse(e.data);if(d.event==='message')onPres(d.message);}catch(x){}};}catch(e){}
+  loadPeer().then(function(){if(!window.Peer||ROOM!==c)return;
+    try{
+      if(ROLE==='host'){peer=new Peer('pcdsj-'+c,{debug:0});
+        peer.on('connection',function(cn){conns.push(cn);
+          cn.on('open',function(){sendTo(cn,stateMsg());});
+          cn.on('data',function(d){onPres(d,cn);});
+          cn.on('close',function(){conns=conns.filter(function(x){return x!==cn;});});});
+        peer.on('error',function(){});}
+      else{peer=new Peer({debug:0});
+        peer.on('open',function(){hostConn=peer.connect('pcdsj-'+c,{reliable:true});
+          hostConn.on('open',function(){sendTo(hostConn,{type:'hello'});});
+          hostConn.on('data',function(d){onPres(d);});});
+        peer.on('error',function(){});}
+    }catch(e){}
+  });
+}
+function unsubscribe(){try{es&&es.close();}catch(e){}try{bc&&bc.close();}catch(e){}try{peer&&peer.destroy();}catch(e){}
+  es=bc=peer=hostConn=null;conns=[];ROOM=null;ROLE=null;document.documentElement.classList.remove('ac-follow');}
+function filtVals(){var o={};['fs','fc','fa1','fa2'].forEach(function(i){var e=$(i);o[i]=e?e.value:'';});return o;}
+function stateMsg(){return {type:'state',sec:curId(),f:filtVals(),ctrl:ctrlAllowed};}
+function pubState(){if(ROLE==='host')pub(stateMsg());}
+function navLink(id){return document.querySelector('nav a[onclick*="show(\''+id+'\'"]');}
+var _show=window.show,_applyF=window.applyF,_resetF=window.resetF;
+if(typeof _show==='function')window.show=function(){var r=_show.apply(this,arguments);
+  if(ROLE==='host'){var id=curId();if(visited.indexOf(id)<0)visited.push(id);setTimeout(pubState,50);}return r;};
+if(typeof _applyF==='function')window.applyF=function(){var r=_applyF.apply(this,arguments);if(ROLE==='host')pubState();return r;};
+if(typeof _resetF==='function')window.resetF=function(){var r=_resetF.apply(this,arguments);if(ROLE==='host')pubState();return r;};
+function goTo(id){var a=navLink(id);if(a&&typeof _show==='function')_show(id,a);}
+function secLabel(id){return id==='mapa'?'Mapa Interactivo':secName(id);}
+function kpiCards(id){var s=sectionEl(id);return s?Array.prototype.slice.call(s.querySelectorAll('.kc')):[];}
+function shortSummary(id){if(id==='mapa')return mapSummary();return kpiCards(id).map(kpiText).filter(Boolean).slice(0,4).join('\n');}
+function mapSummary(){var d=(typeof F!=='undefined'?F:[])||[],c={},n=0;
+  d.forEach(function(r){if(yesV(r.riesgo)){n++;var k=r.comunidad||'Sin dato';c[k]=(c[k]||0)+1;}});
+  var top=Object.keys(c).sort(function(a,b){return c[b]-c[a];}).slice(0,5);
+  return 'En el mapa: '+n+' de '+d.length+' personas viven en zona de riesgo.'+(top.length?' Comunidades con más casos: '+top.map(function(k){return k+' '+c[k];}).join(', ')+'.':'');}
+function yesV(v){return /^\s*1\.?\s*s[ií]/i.test(String(v||''))||/^\s*s[ií]\s*$/i.test(String(v||''));}
+function guestStatus(t){var e=$('ac-p-status');if(e)e.textContent=t;}
+function sameF(a,b){return ['fs','fc','fa1','fa2'].every(function(k){return (a[k]||'')===(b[k]||'');});}
+function vib(p){try{if(navigator.vibrate)navigator.vibrate(p);}catch(e){}}
+/* Vista grande y sencilla en el teléfono */
+function renderBig(sec,focus){
+  var box=$('ac-g-big');if(!box)return;box.innerHTML='';
+  var h=document.createElement('div');h.className='gsec';h.textContent='Ahora: '+secLabel(sec);box.appendChild(h);
+  var fil=filtDesc();if(fil!=='Sin filtros'){var f=document.createElement('div');f.className='gfil';f.textContent='Filtros: '+fil;box.appendChild(f);}
+  if(focus)box.appendChild(focus);
+  if(sec==='mapa'){var m=document.createElement('div');m.className='gk';var l=document.createElement('div');l.className='gl';l.textContent=mapSummary();m.appendChild(l);box.appendChild(m);return;}
+  kpiCards(sec).forEach(function(k){var v=k.querySelector('.v'),l=k.querySelector('.l'),x=k.querySelector('.s');if(!v||!l)return;
+    var c=document.createElement('div');c.className='gk';
+    [['gv',v],['gl',l],['gs',x]].forEach(function(p){if(!p[1])return;var e=document.createElement('div');e.className=p[0];e.textContent=txt(p[1]);c.appendChild(e);});
+    box.appendChild(c);});
+}
+function focusBox(card,kind){
+  var w=document.createElement('div');w.className='gfocus';
+  var t=document.createElement('div');t.className='gt';w.appendChild(t);
+  if(kind==='chart'){var p=chartParts(card);t.textContent='🔎 El presentador muestra: '+p.title;
+    var ul=document.createElement('ul');p.items.slice(0,15).forEach(function(i){var li=document.createElement('li');li.textContent=i[0]+': '+i[1];ul.appendChild(li);});
+    chartImage(card).then(function(r){var img=document.createElement('img');img.alt='';img.src=URL.createObjectURL(r.blob);w.insertBefore(img,ul);}).catch(function(){});
+    w.appendChild(ul);}
+  else{t.textContent='🔎 El presentador muestra: '+kpiText(card);}
+  return w;
+}
+function applyState(m){
+  lastState=m;var changed=false;
+  if(m.f&&!sameF(m.f,filtVals())){['fs','fc','fa1','fa2'].forEach(function(i){var e=$(i);if(e)e.value=m.f[i]||'';});if(_applyF)_applyF();changed=true;}
+  if(m.sec&&m.sec!==curId()){goTo(m.sec);changed=true;}
+  $('ac-p-remote').hidden=!m.ctrl;
+  var name=secLabel(m.sec),fil=filtDesc();
+  guestStatus('Siguiendo la presentación '+ROOM+'.');
+  setTimeout(function(){renderBig(m.sec);},150);
+  if(changed){vib([200,100,200]);
+    if($('ac-p-autoread').checked)setTimeout(function(){speak('La presentación está en la sección '+name+'.'+(fil!=='Sin filtros'?' Filtros: '+fil+'.':'')+'\n'+shortSummary(m.sec),true);},200);}
+}
+function findCard(sec,title,kind){var s=sectionEl(sec);if(!s)return null;
+  var list=s.querySelectorAll(kind==='chart'?'.cc':'.kc,.kpi-box');
+  for(var i=0;i<list.length;i++){var el=list[i];var tt=kind==='chart'?txt(el.querySelector('h3,h4')):txt(el.querySelector('.l,.kl'));if(tt===title)return el;}return null;}
+/* Subtítulos en el teléfono */
+function showGuestCap(t,interim){var e=$('ac-g-cap');if(!e)return;e.textContent=t;}
+/* Preguntas en la pantalla del presentador */
+function renderQs(){var box=$('ac-p-qs');box.innerHTML='';$('ac-p-qbadge').textContent=questions.length?String(questions.length):'';
+  if(!questions.length){box.innerHTML='<p style="font-size:.95rem">Todavía no hay preguntas.</p>';return;}
+  questions.slice().reverse().forEach(function(q){var d=document.createElement('div');d.className='q';
+    var sm=document.createElement('small');sm.textContent=q.hora;d.appendChild(sm);
+    var t=document.createElement('div');t.textContent=q.text;d.appendChild(t);
+    var b=document.createElement('button');b.type='button';b.textContent='📺 Mostrar en la pantalla grande';b.onclick=function(){$('ac-qbtext').textContent='✋ Pregunta del público: '+q.text;$('ac-qbanner').classList.add('show');};
+    d.appendChild(b);box.appendChild(d);});
+}
+function onPres(raw,src){
+  var m;try{m=typeof raw==='string'?JSON.parse(raw):raw;}catch(e){return;}
+  if(!m||m.from===ME||seen[m.id])return;seen[m.id]=1;
+  if(ROLE==='host'){
+    if(m.type==='hello'){followers[m.from]=1;$('ac-p-count').textContent=Object.keys(followers).length+' teléfono(s) conectado(s)';
+      if(src)sendTo(src,stateMsg());else pubState();}
+    else if(m.type==='cmd'&&ctrlAllowed){var i=ORDER.indexOf(curId());var id=m.go==='next'?ORDER[(i+1)%ORDER.length]:m.go==='prev'?ORDER[(i-1+ORDER.length)%ORDER.length]:m.go;
+      var a=navLink(id);if(a)window.show(id,a);}
+    else if(m.type==='q'&&m.text){var d=new Date();questions.push({text:String(m.text).slice(0,500),hora:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)});renderQs();announce('Nueva pregunta del público');}
+  }else if(ROLE==='guest'){
+    if(m.type==='state')applyState(m);
+    else if(m.type==='focus'){if(m.sec!==curId())goTo(m.sec);setTimeout(function(){var c=findCard(m.sec,m.title,m.kind);if(!c)return;
+        vib(150);renderBig(m.sec,focusBox(c,m.kind));var pb=$('ac-v-pres');if(pb)pb.scrollTop=0;
+        if($('ac-p-autoread').checked)speak('El presentador muestra: '+(m.kind==='chart'?chartText(chartParts(c),null,12):kpiText(c)),true);},300);}
+    else if(m.type==='cap'){showGuestCap(m.text,m.interim);}
+    else if(m.type==='end'){endForGuest(m);}
+  }
+}
+function presFocus(card){if(ROLE!=='host')return;var chart=card.classList.contains('cc');
+  pub({type:'focus',sec:curId(),kind:chart?'chart':'kpi',title:chart?txt(card.querySelector('h3,h4')):txt(card.querySelector('.l,.kl'))});}
+window.presFocus=presFocus;
+/* ---------- Subtítulos en vivo (computadora del presentador) ---------- */
+function capRender(interim){var e=$('ac-cap');var last=capLines.slice(-2).join(' ');
+  e.innerHTML='';var a=document.createElement('span');a.textContent=last+' ';e.appendChild(a);
+  if(interim){var b=document.createElement('span');b.className='int';b.textContent=interim;e.appendChild(b);}
+  e.classList.toggle('show',!!(last||interim));}
+var lastCapSend=0;
+function capSend(text,interim){var now=Date.now();if(interim&&now-lastCapSend<450)return;lastCapSend=now;pub({type:'cap',text:text,interim:!!interim},{direct:true});}
+function startCaptions(){
+  if(!SR){var m='Este navegador no permite subtítulos por voz. Use Google Chrome o Microsoft Edge en la computadora.';announce(m);addMsg(m,'b');return;}
+  requestMic().then(function(ok){if(!ok){showMicHelp();return;}
+    stopListen();capOn=true;window.__acCapOn=true;$('ac-p-cap').setAttribute('aria-pressed','true');$('ac-p-cap').textContent='⏹ Detener subtítulos';
+    var run=function(){if(!capOn)return;capRec=new SR();capRec.lang='es-GT';capRec.continuous=true;capRec.interimResults=true;
+      capRec.onresult=function(ev){var interim='';for(var i=ev.resultIndex;i<ev.results.length;i++){var r=ev.results[i];
+          if(r.isFinal){var t=r[0].transcript.trim();if(t){capLines.push(t.charAt(0).toUpperCase()+t.slice(1)+'.');if(capLines.length>30)capLines.shift();}}else interim+=r[0].transcript;}
+        capRender(interim);capSend(capLines.slice(-2).join(' ')+(interim?' '+interim:''),!!interim);
+        clearTimeout(capTimer);capTimer=setTimeout(function(){$('ac-cap').classList.remove('show');},12000);};
+      capRec.onerror=function(ev){if(ev.error==='not-allowed'){stopCaptions();showMicHelp();}};
+      capRec.onend=function(){if(capOn)setTimeout(run,200);};
+      try{capRec.start();}catch(e){}};
+    run();announce('Subtítulos activados');});
+}
+function stopCaptions(){capOn=false;window.__acCapOn=false;try{capRec&&capRec.abort();}catch(e){}capRec=null;
+  $('ac-p-cap').setAttribute('aria-pressed','false');$('ac-p-cap').textContent='🎙 Activar subtítulos en vivo';$('ac-cap').classList.remove('show');}
+/* ---------- QR ---------- */
+function loadQR(){return loadLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',function(){return !!window.qrcode;});}
+function drawQR(el,url){loadQR().then(function(){if(!window.qrcode){el.textContent=url;return;}var q=qrcode(0,'M');q.addData(url);q.make();
+  el.innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});var sv=el.querySelector('svg');if(sv){sv.setAttribute('role','img');sv.setAttribute('aria-label','Código QR para unirse a la presentación');}});}
+function showPane(w){$('ac-p-idle').hidden=w!=='idle';$('ac-p-host').hidden=w!=='host';$('ac-p-guest').hidden=w!=='guest';}
+/* ---------- Resumen final (WhatsApp / correo) ---------- */
+function presSummary(list){
+  try{buildIndex();}catch(e){}
+  var d=new Date(),L=[TITLE,'Resumen de la presentación del '+d.toLocaleDateString('es-GT')];
+  var fil=filtDesc();if(fil!=='Sin filtros')L.push('Filtros: '+fil);
+  (list&&list.length?list:[curId()]).forEach(function(id){L.push('');L.push('▪ '+secLabel(id));var t=shortSummary(id);if(t)L.push(t);});
+  L.push('');L.push('Ver el tablero completo: '+PUBLIC_URL);return L.join('\n');
+}
+function summaryActions(sum){return [
+  {label:'📲 Enviar resumen por WhatsApp',fn:function(){window.open('https://wa.me/?text='+encodeURIComponent(sum),'_blank','noopener');}},
+  {label:'✉️ Enviar por correo',fn:function(){location.href='mailto:?subject='+encodeURIComponent('Resumen de la presentación – Registro de Discapacidad San Jacinto')+'&body='+encodeURIComponent(sum.length>1800?sum.slice(0,1800)+'…':sum);}}];}
+function endForGuest(m){
+  var list=m.visited||[];var sum=presSummary(list);leavePres(true);
+  openP(true);tab('chat');addMsg('La presentación terminó. Este es el resumen:\n\n'+sum,'b',null,null,summaryActions(sum));
+  vib([300,150,300]);speak('La presentación terminó. Le dejé un resumen que puede enviar por WhatsApp o por correo.',true);
+}
+/* ---------- Iniciar / terminar ---------- */
+function startPres(){
+  if(ROOM)unsubscribe();var c=String(Math.floor(100000+Math.random()*900000));ROLE='host';subscribe(c);followers={};questions=[];renderQs();visited=[curId()];
+  $('ac-p-hcode').textContent=c;$('ac-p-fcode').textContent=c;drawQR($('ac-p-hqr'),joinUrl(c));drawQR($('ac-p-fqr'),joinUrl(c));
+  $('ac-p-float').classList.add('show');showPane('host');$('ac-p-count').textContent='0 teléfonos conectados';pubState();
+  stopListen();stopVoice();announce('Presentación iniciada. Código '+c.split('').join(' '));
+}
+function stopPres(){
+  if(ROLE!=='host'){showPane('idle');return;}
+  var room=ROOM,n=Object.keys(followers).length,list=visited.slice();
+  pub({type:'end',visited:list});stopCaptions();
+  var sum=presSummary(list);
+  logQA('Presentación (sala '+room+')','Teléfonos conectados: '+n+'. Secciones presentadas: '+list.map(secLabel).join(', ')+'. Preguntas del público: '+questions.length+'.','presentación','Registro de presentación');
+  setTimeout(unsubscribe,400);$('ac-p-float').classList.remove('show');$('ac-qbanner').classList.remove('show');showPane('idle');
+  tab('chat');addMsg('Presentación terminada. Se conectaron '+n+' teléfono(s) y hubo '+questions.length+' pregunta(s) del público. Quedó guardado en el registro de preguntas.\n\n'+sum,'b',null,null,summaryActions(sum));
+}
+function joinPres(c){c=String(c||'').replace(/\D/g,'');
+  if(c.length!==6){var m='Escriba el código de 6 números que aparece en la pantalla de la presentación.';guestStatus(m);speak(m,true);showPane('idle');return;}
+  if(ROOM)unsubscribe();ROLE='guest';subscribe(c);showPane('guest');stopListen();document.documentElement.classList.add('ac-follow');
+  guestStatus('Conectado a la presentación '+c+'. Esperando a la pantalla grande…');
+  speak('Conectado a la presentación. Cuando cambie la sección, su teléfono vibrará y se la leeré.',true);
+  setTimeout(function(){pub({type:'hello'});},800);
+}
+function leavePres(quiet){unsubscribe();showPane('idle');$('ac-g-big').innerHTML='';$('ac-g-cap').textContent='';if(!quiet)announce('Dejó de seguir la presentación');}
+$('ac-p-start').onclick=startPres;$('ac-p-stop').onclick=stopPres;
+$('ac-p-join').onclick=function(){joinPres($('ac-p-code').value);};
+$('ac-p-code').addEventListener('keydown',function(e){if(e.key==='Enter')joinPres(this.value);});
+$('ac-p-ctrl').onchange=function(){ctrlAllowed=this.checked;pubState();};
+$('ac-p-cap').onclick=function(){capOn?stopCaptions():startCaptions();};
+$('ac-p-showfloat').onclick=function(){$('ac-p-float').classList.toggle('show');};
+$('ac-p-fx').onclick=function(){$('ac-p-float').classList.remove('show');};
+$('ac-qbx').onclick=function(){$('ac-qbanner').classList.remove('show');};
+$('ac-p-prev').onclick=function(){pub({type:'cmd',go:'prev'});};
+$('ac-p-next').onclick=function(){pub({type:'cmd',go:'next'});};
+$('ac-p-repeat').onclick=function(){if(lastState){speak('La presentación está en la sección '+secLabel(lastState.sec)+'.\n'+shortSummary(lastState.sec),true);}else speak('Todavía no recibo información de la presentación.',true);};
+$('ac-p-leave').onclick=function(){leavePres();};
+/* Preguntas desde el teléfono */
+$('ac-g-askbtn').onclick=function(){var b=$('ac-g-ask');b.hidden=!b.hidden;if(!b.hidden)$('ac-g-qtext').focus();};
+$('ac-g-qsend').onclick=function(){var t=$('ac-g-qtext').value.trim();
+  if(!t){speak('Escriba o dicte su pregunta primero.',true);return;}
+  pub({type:'q',text:t});logQA(t,'(Pregunta del público en la presentación '+ROOM+')','presentación','Pregunta del público');
+  $('ac-g-qtext').value='';$('ac-g-ask').hidden=true;vib(100);var m='Su pregunta fue enviada al presentador.';guestStatus(m);speak(m,true);};
+$('ac-g-qmic').onclick=function(){if(!SR){speak('Este teléfono no permite dictar aquí. Use el micrófono del teclado.',true);return;}
+  requestMic().then(function(ok){if(!ok){showMicHelp();return;}var r=new SR();r.lang='es-GT';r.interimResults=true;
+    r.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;$('ac-g-qtext').value=t;};
+    r.onstart=function(){$('ac-g-qmic').textContent='🎤 Escuchando…';};r.onend=function(){$('ac-g-qmic').textContent='🎤 Dictar';};
+    try{stopVoice();r.start();}catch(e){}});};
+
+/* --- Pantalla inicial a pantalla completa (app instalada o enlace de presentación) --- */
+var salaParam=(location.search.match(/[?&]sala=(\d{6})/)||[])[1];
+if(isApp||salaParam){
+  if(isApp)document.documentElement.classList.add('ac-app');
   var st=$('ac-start');st.classList.add('show');
-  st.addEventListener('click',function(){st.classList.remove('show');openP();});
+  if(salaParam){st.querySelector('.t1').textContent='Toque la pantalla para seguir la presentación';
+    st.querySelector('.t2').textContent='Su teléfono mostrará y leerá en voz alta lo que se presenta en la pantalla grande.';
+    st.setAttribute('aria-label','Toque para seguir la presentación en su teléfono');}
+  st.addEventListener('click',function(){st.classList.remove('show');
+    if(salaParam){openP(true);tab('pres');joinPres(salaParam);}else openP();});
   setTimeout(function(){try{st.focus();}catch(e){}},300);
 }
 function init(){enhancePage();applyVisual(state.scale!==1);}
