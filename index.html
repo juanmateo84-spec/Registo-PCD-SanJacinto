@@ -150,6 +150,14 @@ table tr:hover td{background:#f4f8fc;}
 #toast.show{transform:translateY(0);opacity:1;}
 #toast .t-icon{font-size:1.1rem;}
 .footer-bar{background:#fff;border-top:3px solid var(--or);padding:10px 20px;margin-top:30px;}.footer-bar p{font-size:.62rem;color:var(--g3);text-align:center;line-height:1.6;}.ind-sh{margin:20px 0 12px;padding-bottom:8px;border-bottom:1.5px solid var(--g1);}.ind-sh h3{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1rem;color:var(--nv);text-transform:uppercase;letter-spacing:.3px;}.ind-sh p{font-size:.68rem;color:var(--g3);margin-top:2px;}.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}.kpi-box{background:var(--wh);border-radius:10px;padding:14px 16px;box-shadow:0 1px 5px rgba(0,0,0,.07);border-left:4px solid var(--tl);}.kpi-box .kv{font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;font-weight:800;color:var(--nv);}.kpi-box .kl{font-size:.7rem;color:var(--g3);margin-top:2px;line-height:1.3;}.kpi-box .ks{font-size:.65rem;color:var(--g2);margin-top:3px;}.gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;}.gauge-val{font-family:"Barlow Condensed",sans-serif;font-size:2.5rem;font-weight:800;color:var(--nv);}.gauge-lbl{font-size:.72rem;color:var(--g3);margin-top:4px;text-align:center;}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PCD San Jacinto">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 <body>
 <div id="sb">
@@ -1427,7 +1435,7 @@ html.ac-cursor, html.ac-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='ht
 #ac-sugg{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid #d6dde4;background:#fff;}
 #ac-sugg button{background:#e6f4f4;color:#063f40;border:2px solid #0a9396;border-radius:20px;padding:8px 13px;font-size:1rem;font-weight:600;cursor:pointer;min-height:44px;}
 #ac-form{display:flex;gap:8px;padding:12px;border-top:2px solid #1a1a2e;background:#fff;}
-#ac-in{flex:1;font-size:1.15rem;padding:12px;border:3px solid #1a1a2e;border-radius:12px;min-height:52px;color:#111;}
+#ac-in{flex:1;min-width:0;font-size:1.15rem;padding:12px;border:3px solid #1a1a2e;border-radius:12px;min-height:52px;color:#111;}
 .ac-big{min-width:56px;min-height:56px;border-radius:12px;border:none;font-size:1.4rem;font-weight:800;cursor:pointer;}
 #ac-send{background:#0a9396;color:#fff;}
 #ac-mic{background:#ffbf00;color:#111;}
@@ -1453,6 +1461,16 @@ html.ac-touch .kc,html.ac-touch .kpi-box,html.ac-touch .cc{cursor:pointer;}
 html.ac-lens-on #ac-lens.has{display:block;}
 .ac-sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
 @media (max-width:600px){#ac-fab .ac-lbl{display:none;}#ac-panel{right:6px;bottom:6px;height:calc(100vh - 12px);}}
+/* ---------- Modo aplicación (teléfono) ---------- */
+#ac-start{position:fixed;inset:0;z-index:100001;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+  background:#1a1a2e;color:#fff;border:none;width:100%;height:100%;padding:24px;font-family:inherit;cursor:pointer;text-align:center;}
+html.ac-app #ac-start.show{display:flex;}
+#ac-start img{width:38vw;max-width:220px;border-radius:24%;}
+#ac-start .t1{font-size:2.1rem;font-weight:800;line-height:1.25;color:#ffbf00;}
+#ac-start .t2{font-size:1.35rem;line-height:1.5;}
+html.ac-app #ac-panel{right:0;bottom:0;left:0;top:0;width:100vw;height:100vh;height:100dvh;border-radius:0;border:none;}
+html.ac-app #ac-fab{bottom:16px;right:16px;}
+@media (max-width:600px){#ac-mic,#ac-send{min-width:64px;min-height:64px;font-size:1.8rem;}#ac-in{font-size:1.2rem;}#ac-form{gap:6px;padding:10px;}#ac-sugg{max-height:28vh;overflow:auto;}}
 @media (prefers-reduced-motion:reduce){#ac-mic.rec{animation:none;}}
 </style>
 
@@ -1499,6 +1517,7 @@ html.ac-lens-on #ac-lens.has{display:block;}
         <button class="ac-t" data-cls="ac-links" aria-pressed="false">&#128279; Subrayar enlaces</button>
         <button class="ac-t" data-cls="ac-touch" aria-pressed="false" style="grid-column:1/-1">&#128070; Leer en voz alta al tocar un dato o gráfico</button>
         <button class="ac-t" id="ac-readall" type="button" style="grid-column:1/-1">&#128218; Leer todo el tablero</button>
+        <button class="ac-t" id="ac-install" type="button" style="grid-column:1/-1">&#128241; Instalar como aplicación en este teléfono</button>
         <button class="ac-t" id="ac-automic" type="button" aria-pressed="true" style="grid-column:1/-1">&#127908; Micrófono automático (escuchar al abrir y después de cada respuesta)</button>
         <div id="ac-hist"><b>&#128202; Preguntas guardadas: <span id="ac-hcount">0</span></b>
           <span style="font-size:.95rem">Se guardan en este equipo la fecha, la pregunta y la respuesta (sin datos personales).</span>
@@ -1519,6 +1538,11 @@ html.ac-lens-on #ac-lens.has{display:block;}
     </div>
   </section>
   <div id="ac-lens" aria-hidden="true"></div>
+  <button id="ac-start" type="button" aria-label="Asistente del Registro de Discapacidad de San Jacinto. Toque para empezar a hablar.">
+    <img src="icon-192.png" alt="" aria-hidden="true">
+    <span class="t1" aria-hidden="true">Toque la pantalla para empezar</span>
+    <span class="t2" aria-hidden="true">El asistente le saludará y luego podrá hacer su pregunta con la voz.</span>
+  </button>
 </div>
 
 <script>
@@ -1683,6 +1707,7 @@ function answer(raw){
   if(/contraste/.test(q)){toggleCls('ac-hc');return state.cls.indexOf('ac-hc')>=0?'Activé el alto contraste.':'Desactivé el alto contraste.';}
   if(/modo oscuro|oscuro/.test(q)){toggleCls('ac-dark');return state.cls.indexOf('ac-dark')>=0?'Activé el modo oscuro.':'Desactivé el modo oscuro.';}
   if(/lupa/.test(q)){toggleCls('ac-lens-on');return state.cls.indexOf('ac-lens-on')>=0?'Activé la lupa de texto.':'Desactivé la lupa.';}
+  if(/instala|aplicacion|\bapp\b|pantalla de inicio/.test(q)){setTimeout(doInstall,100);return installHelp();}
   if(/(descarga|exporta|baja|guarda).*(excel|historial|preguntas)/.test(q)){setTimeout(downloadExcel,100);return 'Descargando el Excel con las preguntas guardadas.';}
   if(/(leer|lee|leeme|lea).*(todo|completo|tablero entero)/.test(q))return readAll();
   if(/(lee|leer|leeme|lea|describe|describir|que hay|que dice|que muestra).*(seccion|pantalla|pagina|esto|aqui)/.test(q)||/^(leer|lee|leeme)$/.test(q))
@@ -1793,7 +1818,7 @@ function logQA(q,a,medio){
     'Pregunta':q,'Respuesta':a,'¿Respondida?':estadoResp(a),'Medio':medio||'texto','Sección abierta':secName(curId()),'Filtros activos':filtDesc()};
   var h=hist();h.push(e);if(h.length>5000)h=h.slice(-5000);try{localStorage.setItem(HK,JSON.stringify(h));}catch(x){}
   updCount();
-  if(AC_LOG_URL){try{fetch(AC_LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(e)});}catch(x){}}
+  if(AC_LOG_URL){try{fetch(AC_LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(e)}).catch(function(){});}catch(x){}}
 }
 function updCount(){var c=$('ac-hcount');if(c)c.textContent=hist().length;}
 function downloadExcel(){
@@ -1951,6 +1976,30 @@ document.addEventListener('keydown',function(e){
   else if(k==='c'){e.preventDefault();toggleCls('ac-hc');}
 });
 
+
+/* ====================== Aplicación instalable (PWA) ====================== */
+var deferredInstall=null;
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+var isApp=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||/[?&]app=1/.test(location.search);
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;});
+window.addEventListener('appinstalled',function(){deferredInstall=null;var m='Listo. La aplicación quedó instalada en la pantalla de inicio con el nombre PCD San Jacinto.';addMsg(m,'b');speak(m,true);});
+function installHelp(){
+  if(isApp)return 'Ya está usando la aplicación instalada.';
+  if(deferredInstall)return 'Voy a abrir la ventana para instalar. Toque Instalar.';
+  if(isIOS)return 'En iPhone: toque el botón Compartir de Safari, el cuadro con la flecha hacia arriba, y luego Agregar a pantalla de inicio.';
+  return 'Para instalarla: abra el menú del navegador, los tres puntos arriba a la derecha, y elija Agregar a pantalla de inicio o Instalar aplicación.';
+}
+function doInstall(){if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.finally(function(){deferredInstall=null;});}}
+$('ac-install').onclick=function(){var m=installHelp();if(!deferredInstall){tab('chat');addMsg(m,'b');speak(m,true);}doInstall();};
+if(isApp){$('ac-install').style.display='none';}
+if('serviceWorker' in navigator&&/^https:|^http:\/\/localhost/.test(location.href)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+if(isApp){
+  document.documentElement.classList.add('ac-app');
+  var st=$('ac-start');st.classList.add('show');
+  st.addEventListener('click',function(){st.classList.remove('show');openP();});
+  setTimeout(function(){try{st.focus();}catch(e){}},300);
+}
 function init(){enhancePage();applyVisual(state.scale!==1);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.__acAnswer=answer;
